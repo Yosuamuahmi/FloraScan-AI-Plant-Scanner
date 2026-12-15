@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315c43">
+<title>FloraScan AI — Kenali Tanaman</title>
+<style>
+:root{--green:#315c43;--green2:#477858;--sage:#a8bda7;--mint:#e9f0e6;--cream:#faf8f0;--paper:#fffefa;--ink:#203329;--muted:#718075;--line:#e4e9df;--gold:#d5a85d;--danger:#b64d45;--shadow:0 14px 40px rgba(39,67,48,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:0 22px 60px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.5px}.brandmark{width:39px;height:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:22px}.brand small{display:block;font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:700;margin-top:2px}.nav{display:flex;gap:8px}.nav button{background:transparent;color:var(--muted);padding:10px 13px;border-radius:10px;font-size:13px}.nav button:hover,.nav button.active{background:var(--mint);color:var(--green)}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:45px 0 30px}.eyebrow{color:var(--green2);font-weight:800;letter-spacing:1.7px;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-2.5px;margin:13px 0 15px;max-width:640px}.hero h1 span{color:var(--green2)}.hero p{color:var(--muted);line-height:1.7;max-width:540px;margin:0 0 23px}.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{padding:13px 19px;border-radius:13px;font-weight:750;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn-primary{background:var(--green);color:white;box-shadow:0 7px 18px #315c4328}.btn-primary:hover{background:#244a34;transform:translateY(-1px)}.btn-light{background:white;border:1px solid var(--line);color:var(--green)}.btn-light:hover{background:var(--mint)}.btn-small{padding:9px 13px;font-size:12px;border-radius:10px}.hero-art{min-height:270px;border-radius:28px;background:linear-gradient(140deg,#dfe9d9,#f2ead7);position:relative;overflow:hidden;display:grid;place-items:center}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8;}.hero-art:before{width:230px;height:230px;right:-40px;top:-60px}.hero-art:after{width:150px;height:150px;left:-35px;bottom:-45px}.plant-illustration{font-size:135px;filter:drop-shadow(0 18px 12px #536e4b30);z-index:1;transform:rotate(-8deg)}.art-tag{position:absolute;z-index:2;background:#fffefaed;border:1px solid #fff;padding:10px 13px;border-radius:14px;font-size:11px;font-weight:750;box-shadow:var(--shadow)}.art-tag.one{left:20px;top:22px}.art-tag.two{right:17px;bottom:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:25px 0 13px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.5px}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.weather-card{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.35fr;gap:12px;background:var(--green);color:white;border-radius:20px;padding:19px 21px;align-items:center}.weather-main{display:flex;align-items:center;gap:13px}.weather-icon{font-size:35px}.weather-main strong{font-size:27px;display:block}.weather-main span,.weather-stat span{font-size:11px;color:#d6e4d7}.weather-stat{border-left:1px solid #ffffff28;padding-left:17px}.weather-stat strong{display:block;font-size:16px;margin-bottom:3px}.weather-advice{font-size:12px;line-height:1.5;color:#e0ebdf}.weather-advice b{display:block;color:#fff;margin-bottom:4px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:14px}.quick{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;gap:13px;align-items:flex-start;text-align:left;color:var(--ink);transition:.2s}.quick:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.quick-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--mint);font-size:19px;flex-shrink:0}.quick strong{font-size:13px;display:block;margin:2px 0 5px}.quick span{font-size:11px;line-height:1.5;color:var(--muted)}.view{display:none}.view.active{display:block}.page-head{padding:28px 0 18px}.page-head h1{font-size:29px;margin:5px 0}.page-head p{color:var(--muted);font-size:13px;margin:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 5px 20px #263d2d08}.scanner-shell{max-width:760px;margin:0 auto}.scanner-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.scanner-top strong{font-size:14px}.scanner-top span{font-size:11px;color:var(--muted)}.viewfinder{position:relative;background:#17251d;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-height:490px;display:grid;place-items:center}.viewfinder video,.viewfinder img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.viewfinder video{display:none}.viewfinder img{display:none}.viewfinder .placeholder{color:#dce8dc;text-align:center;z-index:1;padding:20px}.placeholder .big{font-size:48px;display:block;margin-bottom:8px}.placeholder p{font-size:12px;color:#c5d2c6}.reticle{position:absolute;z-index:3;width:min(62%,310px);height:min(62%,230px);pointer-events:none}.corner{position:absolute;width:32px;height:32px;border-color:#d8f2a9;border-style:solid}.tl{top:0;left:0;border-width:3px 0 0 3px;border-radius:8px 0 0}.tr{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 8px 0 0}.bl{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 8px}.br{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 8px}.scanline{position:absolute;z-index:2;left:8%;right:8%;height:2px;top:20%;background:linear-gradient(90deg,transparent,#c9f58b,transparent);box-shadow:0 0 13px #c9f58b;animation:scan 3s ease-in-out infinite;display:none}@keyframes scan{0%,100%{top:18%;opacity:.3}50%{top:82%;opacity:1}}.scanner-controls{display:flex;justify-content:center;align-items:center;gap:12px;padding:16px 0 6px}.round-btn{width:45px;height:45px;border-radius:50%;background:#edf2e9;color:var(--green);font-size:18px}.capture{width:62px;height:62px;border-radius:50%;background:white;border:5px solid #dbe7d8;box-shadow:0 0 0 2px var(--green);position:relative}.capture:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--green)}.hint{text-align:center;font-size:11px;color:var(--muted);line-height:1.6}.checklist{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}.check{font-size:11px;color:#506555;background:var(--mint);padding:8px 10px;border-radius:9px}.notice{padding:12px 14px;border-radius:12px;background:#fff5e5;color:#805d27;font-size:12px;line-height:1.55;margin:12px 0;display:none}.notice.show{display:block}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}.result-main{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;gap:17px;align-items:center}.result-thumb{width:120px;height:120px;object-fit:cover;border-radius:14px;background:var(--mint)}.result-main h2{margin:4px 0;font-size:22px}.latin{font-style:italic;color:var(--muted);font-size:12px}.confidence{font-size:11px;color:var(--green);font-weight:800}.status{display:inline-block;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:800;background:#e4f2e4;color:#2d7542}.status.bad{background:#fff0e8;color:#a64e2c}.result-box h3{font-size:13px;margin:0 0 9px}.result-box p,.result-box li{font-size:12px;line-height:1.65;color:#5d6c61}.result-box ul{padding-left:17px;margin:0}.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.history-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.history-tools input,.history-tools select,.field input,.field select{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:white;color:var(--ink);outline:none}.history-tools input{flex:1;min-width:170px}.history-list{display:grid;gap:10px}.history-item{display:grid;grid-template-columns:66px 1fr auto;gap:13px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:white}.history-item img{width:66px;height:66px;object-fit:cover;border-radius:10px;background:var(--mint)}.history-item strong{font-size:13px}.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.empty{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;font-weight:750}.field input{width:100%}.field small{font-size:10px;color:var(--muted);line-height:1.5}.field.full{grid-column:1/-1}.settings-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#20392a;color:white;padding:12px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{opacity:.65;pointer-events:none}.hidden{display:none!important}
+@media(max-width:760px){.app{padding:0 15px 40px}.topbar{height:66px}.nav button{padding:8px;font-size:11px}.hero{grid-template-columns:1fr;padding:32px 0 18px;gap:20px}.hero-art{min-height:190px}.plant-illustration{font-size:100px}.weather-card{grid-template-columns:1fr 1fr;gap:15px}.weather-stat{border:0;padding:0}.weather-advice{grid-column:1/-1;border-top:1px solid #ffffff28;padding-top:10px}.quick-grid{grid-template-columns:1fr}.quick{padding:14px}.result-grid{grid-template-columns:1fr}.result-main{grid-column:auto;grid-template-columns:86px 1fr}.result-thumb{width:86px;height:86px}.settings-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer{flex-direction:column}.page-head h1{font-size:25px}}
+@media(max-width:390px){.brand{font-size:16px}.nav button{font-size:10px;padding:7px 6px}.actions .btn{flex:1}.weather-main strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">❧</div><div>FloraScan AI<small>PLANT CARE COMPANION</small></div></div>
+  <nav class="nav" aria-label="Navigasi">
+    <button class="active" data-page="home">Beranda</button>
+    <button data-page="history">Riwayat</button>
+    <button data-page="settings">Pengaturan</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">🌿 Teman cerdas pecinta tanaman</div>
+      <h1>Kenali tanamanmu,<br><span>rawat dengan tepat.</span></h1>
+      <p>Foto tanaman, kenali jenisnya, dan temukan petunjuk awal kesehatan serta perawatan yang lebih bijak.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="startScan">◎ Mulai FotoScan</button>
+        <button class="btn btn-light" id="uploadHome">↑ Unggah Foto</button>
+      </div>
+      <input type="file" id="homeFile" accept="image/*" class="hidden">
+    </div>
+    <div class="hero-art"><div class="art-tag one">✦ Kenali • Pahami • Rawat</div><div class="plant-illustration">🪴</div><div class="art-tag two">🌱 Tumbuh lebih sehat</div></div>
+  </div>
+  <div class="section-head"><div><h2>Cuaca mikro saat ini</h2><p>Gunakan kondisi sekitar sebagai panduan perawatan tanaman.</p></div><button class="btn btn-light btn-small" id="refreshWeather">↻ Perbarui</button></div>
+  <div class="weather-card">
+    <div class="weather-main"><div class="weather-icon" id="weatherIcon">⛅</div><div><strong id="temperature">--°</strong><span id="weatherPlace">Memuat cuaca…</span></div></div>
+    <div class="weather-stat"><span>Kelembapan</span><strong id="humidity">--%</strong></div>
+    <div class="weather-stat"><span>Kondisi langit</span><strong id="sky">Memuat…</strong></div>
+    <div class="weather-advice"><b>🌿 Saran hari ini</b><span id="weatherAdvice">Memeriksa kondisi cuaca untuk membantu jadwal penyiraman.</span></div>
+  </div>
+  <div class="section-head"><div><h2>Jelajahi fitur FloraScan</h2><p>Semua yang kamu butuhkan untuk mulai merawat tanaman.</p></div></div>
+  <div class="quick-grid">
+    <button class="quick" data-page="scanner"><div class="quick-icon">📷</div><div><strong>FotoScan tanaman</strong><span>Pindai daun, bunga, buah, atau batang melalui kamera.</span></div></button>
+    <button class="quick" data-page="history"><div class="quick-icon">🗂️</div><div><strong>Riwayat pemindaian</strong><span>Lihat kembali hasil identifikasi yang pernah disimpan.</span></div></button>
+    <button class="quick" data-page="settings"><div class="quick-icon">⚙️</div><div><strong>Pengaturan AI</strong><span>Hubungkan API multimodal atau coba mode demo.</span></div></button>
+  </div>
+</section>
+
+<section id="scanner" class="view">
+  <div class="page-head"><div class="eyebrow">FLORASCAN / PEMINDAI</div><h1>FotoScan tanaman</h1><p>Tempatkan bagian tanaman di dalam bingkai agar detailnya terlihat jelas.</p></div>
+  <div class="scanner-shell panel">
+    <div class="scanner-top"><strong>◉ Pemindai visual</strong><span id="cameraStatus">Kamera belum aktif</span></div>
+    <div class="viewfinder" id="viewfinder">
+      <video id="video" autoplay playsinline muted></video>
+      <img id="previewImage" alt="Pratinjau tanaman">
+      <div class="placeholder" id="cameraPlaceholder"><span class="big">🌿</span><b>Siap mengenali tanaman?</b><p>Aktifkan kamera atau unggah foto dari galeri.</p></div>
+      <div class="reticle"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+      <div class="scanline" id="scanline"></div>
+    </div>
+    <div class="scanner-controls">
+      <button class="round-btn" id="galleryBtn" title="Pilih dari galeri">▧</button>
+      <button class="capture" id="captureBtn" title="Ambil foto" aria-label="Ambil foto"></button>
+      <button class="round-btn" id="switchCamera" title="Ganti kamera">⟳</button>
+      <button class="round-btn" id="closeScanner" title="Kembali">×</button>
+    </div>
+    <div class="hint">Pilih galeri • Jepret foto • Ganti kamera depan/belakang • Tutup pemindai</div>
+    <div class="checklist"><span class="check">✓ Cahaya cukup dan merata</span><span class="check">✓ Fokus pada daun/gejala</span><span class="check">✓ Hindari bayangan tangan</span></div>
+    <div class="notice" id="cameraNotice"></div>
+    <div class="actions" style="justify-content:center;margin-top:8px"><button class="btn btn-primary" id="analyzeBtn" disabled>✦ Analisis Foto</button><button class="btn btn-light" id="retakeBtn">Ambil ulang</button></div>
+    <input type="file" id="galleryFile" accept="image/*" class="hidden">
+  </div>
+  <div id="resultArea"></div>
+</section>
+
+<section id="history" class="view">
+  <div class="page-head"><div class="eyebrow">CATATAN TANAMAN</div><h1>Riwayat pemindaian</h1><p>Hasil yang disimpan tersimpan di perangkat ini.</p></div>
+  <div class="panel">
+    <div class="history-tools"><input id="historySearch" placeholder="Cari nama tanaman atau penyakit…"><select id="historyFilter"><option value="all">Semua kondisi</option><option value="healthy">Sehat</option><option value="unhealthy">Tidak sehat</option></select><button class="btn btn-light btn-small" id="exportHistory">Ekspor JSON</button></div>
+    <div id="historyList" class="history-list"></div>
+  </div>
+</section>
+
+<section id="settings" class="view">
+  <div class="page-head"><div class="eyebrow">KONEKSI & PREFERENSI</div><h1>Pengaturan AI</h1><p>Gunakan mode demo atau hubungkan endpoint AI multimodal milikmu.</p></div>
+  <div class="panel">
+    <div class="settings-grid">
+      <div class="field full"><label for="apiKey">API Key (Gemini)</label><input id="apiKey" type="password" placeholder="Masukkan API key Gemini"><small>Disimpan lokal di browser. Jangan gunakan API key rahasia pada situs publik karena pengunjung dapat memeriksa kode dan penyimpanan browser.</small></div>
+      <div class="field full"><label for="apiEndpoint">Endpoint generateContent</label><input id="apiEndpoint" type="url" placeholder="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"><small>Default menggunakan format Gemini API. Endpoint kustom harus menerima payload kompatibel Gemini (contents + generationConfig).</small></div>
+      <div class="field"><label for="modelName">Nama model</label><input id="modelName" value="gemini-2.0-flash"></div>
+      <div class="field"><label>Mode saat ini</label><input id="modeLabel" value="Demo / simulasi cerdas" readonly></div>
+    </div>
+    <div class="settings-actions"><button class="btn btn-primary" id="saveSettings">Simpan pengaturan</button><button class="btn btn-light" id="clearSettings">Hapus API Key</button></div>
+    <div class="notice show" style="margin-top:17px">Catatan keamanan: localStorage bukan brankas rahasia. Untuk penggunaan publik/produksi, letakkan API key di backend/proxy milikmu, bukan di HTML yang di-embed. Permintaan API dari Google Sites juga dapat dibatasi CORS atau kebijakan penyedia.</div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3 style="font-size:14px;margin:0 0 8px">Tentang mode demo</h3><p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0">Tanpa API key, aplikasi menampilkan simulasi edukatif berdasarkan pola sederhana pada foto. Hasil demo bukan identifikasi botani atau diagnosis penyakit yang tervalidasi. Periksa tanaman secara langsung dan konsultasikan ahli bila gejalanya berat.</p></div>
+</section>
+</main>
+<footer class="footer"><span>© FloraScan AI · Kenali Tanaman, Deteksi Penyakit, Lestarikan Kehidupan</span><span>Hasil AI adalah panduan awal, bukan diagnosis ahli tanaman.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {stream:null,facing:"environment",imageData:null,mime:"image/jpeg",weather:null,lastResult:null};
+const STORE={settings:"florascan_settings_v1",history:"florascan_history_v1"};
+const defaultEndpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+function toast(message){const el=$("toast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2800)}
+function showPage(page){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page!=="scanner")stopCamera();if(page==="history")renderHistory();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>showPage(el.dataset.page)));
+function getSettings(){try{return JSON.parse(localStorage.getItem(STORE.settings)||"{}")}catch{return {}}}
+function saveSettings(){const data={apiKey:$("apiKey").value.trim(),endpoint:$("apiEndpoint").value.trim()||defaultEndpoint,model:$("modelName").value.trim()||"gemini-2.0-flash"};localStorage.setItem(STORE.settings,JSON.stringify(data));$("modeLabel").value=data.apiKey?"AI API aktif":"Demo / simulasi cerdas";toast("Pengaturan tersimpan di perangkat")}
+function loadSettings(){const s=getSettings();$("apiKey").value=s.apiKey||"";$("apiEndpoint").value=s.endpoint||defaultEndpoint;$("modelName").value=s.model||"gemini-2.0-flash";$("modeLabel").value=s.apiKey?"AI API aktif":"Demo / simulasi cerdas"}
+$("saveSettings").addEventListener("click",saveSettings);
+$("clearSettings").addEventListener("click",()=>{localStorage.removeItem(STORE.settings);loadSettings();toast("API Key lokal dihapus")});
+
+async function startCamera(){
+  stopCamera();$("cameraNotice").classList.remove("show");$("cameraStatus").textContent="Meminta izin kamera…";
+  if(!navigator.mediaDevices?.getUserMedia){cameraError("Browser ini tidak menyediakan akses kamera. Buka halaman melalui HTTPS atau pilih foto dari galeri.");return}
+  try{
+    state.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:state.facing},width:{ideal:1280},height:{ideal:960}}});
+    $("video").srcObject=state.stream;$("video").style.display="block";$("previewImage").style.display="none";$("cameraPlaceholder").classList.add("hidden");$("scanline").style.display="block";$("cameraStatus").textContent="Kamera aktif";
+    await $("video").play().catch(()=>{});
+  }catch(err){let msg="Kamera tidak dapat dibuka.";if(err.name==="NotAllowedError"||err.name==="SecurityError")msg="Izin kamera ditolak atau diblokir. Izinkan akses kamera pada pengaturan situs/browser. Jika dibuka dari Google Sites, pastikan iframe mengizinkan kamera (allow=\"camera\") dan kebijakan browser mendukungnya. Coba buka halaman di tab baru, atau unggah foto dari galeri.";else if(err.name==="NotFoundError")msg="Kamera tidak ditemukan pada perangkat ini. Silakan unggah foto dari galeri.";else if(err.name==="NotReadableError")msg="Kamera sedang digunakan aplikasi lain. Tutup aplikasi tersebut lalu coba lagi.";cameraError(msg)}
+}
+function cameraError(msg){$("cameraStatus").textContent="Kamera tidak tersedia";$("cameraNotice").textContent=msg;$("cameraNotice").classList.add("show");$("cameraPlaceholder").classList.remove("hidden");$("cameraPlaceholder").innerHTML='<span class="big">📷</span><b>Kamera belum dapat digunakan</b><p>Unggah foto tanaman dari galeri sebagai alternatif.</p>';$("scanline").style.display="none"}
+function stopCamera(){if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}const v=$("video");if(v){v.pause();v.srcObject=null;v.style.display="none"}$("scanline").style.display="none"}
+function openScanner(){showPage("scanner");$("resultArea").innerHTML="";state.imageData=null;$("analyzeBtn").disabled=true;$("previewImage").style.display="none";$("cameraPlaceholder").classList.remove("hidden");$("cameraPlaceholder").innerHTML='<span class="big">🌿</span><b>Siap mengenali tanaman?</b><p>Aktifkan kamera atau unggah foto dari galeri.</p>';startCamera()}
+$("startScan").addEventListener("click",openScanner);
+$("closeScanner").addEventListener("click",()=>{stopCamera();showPage("home")});
+$("switchCamera").addEventListener("click",()=>{state.facing=state.facing==="environment"?"user":"environment";startCamera()});
+$("captureBtn").addEventListener("click",()=>{
+ const v=$("video");if(!state.stream||!v.videoWidth){toast("Aktifkan kamera terlebih dahulu atau pilih foto dari galeri");return}
+ const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);setImage(c.toDataURL("image/jpeg",.9),"image/jpeg");toast("Foto berhasil diambil")
+});
+$("galleryBtn").addEventListener("click",()=>$("galleryFile").click());
+$("uploadHome").addEventListener("click",()=>$("homeFile").click());
+$("homeFile").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)loadFile(f,true);e.target.value=""});
+$("galleryFile").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)loadFile(f,false);e.target.value=""});
+function loadFile(file,fromHome){if(!file.type.startsWith("image/")){toast("Pilih file gambar seperti JPG atau PNG");return}const reader=new FileReader();reader.onload=()=>{if(fromHome)showPage("scanner");setImage(reader.result,file.type)};reader.readAsDataURL(file)}
+function setImage(data,mime){state.imageData=data;state.mime=mime||"image/jpeg";stopCamera();$("previewImage").src=data;$("previewImage").style.display="block";$("cameraPlaceholder").classList.add("hidden");$("cameraStatus").textContent="Foto siap dianalisis";$("analyzeBtn").disabled=false}
+$("retakeBtn").addEventListener("click",()=>{state.imageData=null;$("analyzeBtn").disabled=true;$("previewImage").style.display="none";$("cameraPlaceholder").classList.remove("hidden");startCamera()});
+
+const systemPrompt=`Anda adalah asisten identifikasi botani dan kesehatan tanaman. Analisis hanya bukti visual yang tampak. LANGKAH PERTAMA WAJIB: tentukan apakah gambar jelas menampilkan bagian tumbuhan (daun, bunga, buah, batang, akar atau tanaman utuh). Jika tidak, jangan menebak; keluarkan is_plant=false. Jangan menyimpulkan penyakit dari foto yang tidak memadai. Bedakan gejala terlihat dari dugaan. Berikan confidence konservatif 0-100. Jika tidak yakin pada spesies, nyatakan tidak diketahui dan berikan kandidat dengan kehati-hatian. Status hanya "Sehat" atau "Tidak Sehat"; jika bukti tidak cukup, gunakan "Sehat" hanya bila tidak terlihat gejala, dan jelaskan keterbatasannya. Jangan mengarang manfaat atau diagnosis. Jawab HANYA JSON valid dengan skema: {"is_plant":true,"plant_common_name":"...","scientific_name":"... atau Tidak diketahui","confidence":0,"health_status":"Sehat atau Tidak Sehat","condition":"...","visible_symptoms":["..."],"initial_treatment":["..."],"benefits":["..."],"care_tips":["..."],"limitations":"..."}. Untuk non-tanaman: {"is_plant":false,"reason":"..."} .`;
+function dataParts(data){const comma=data.indexOf(",");return {mime:data.slice(5,data.indexOf(";"))||"image/jpeg",base64:data.slice(comma+1)}}
+async function analyze(){
+ if(!state.imageData)return;const btn=$("analyzeBtn");btn.disabled=true;btn.textContent="Menganalisis…";$("resultArea").innerHTML='<div class="panel" style="margin-top:15px;text-align:center"><div style="font-size:28px">🌱</div><b>FloraScan sedang memeriksa foto…</b><p style="font-size:12px;color:var(--muted)">Periksa bentuk daun, warna, tekstur, dan gejala yang terlihat.</p></div>';
+ try{
+  const s=getSettings();let result;
+  if(s.apiKey){result=await analyzeWithAI(s)}else{await new Promise(r=>setTimeout(r,1000));result=demoAnalysis()}
+  if(!result||result.is_plant===false){$("resultArea").innerHTML='<div class="panel" style="margin-top:15px"><h3 style="color:var(--danger);margin-top:0">Objek bukan tanaman 🌿</h3><p style="font-size:13px;line-height:1.6;color:var(--muted)">'+escapeHTML(result?.reason||"Foto tidak menunjukkan bagian tumbuhan yang dapat dikenali.")+' Silakan pindai daun, bunga, buah, batang, atau bagian tanaman lain dengan pencahayaan cukup.</p><button class="btn btn-light btn-small" id="tryAgain">Coba foto lagi</button></div>';$("tryAgain").onclick=()=>{$("resultArea").innerHTML="";startCamera()};return}
+  result.createdAt=new Date().toISOString();result.image=state.imageData;state.lastResult=result;renderResult(result);
+ }catch(err){$("resultArea").innerHTML='<div class="notice show" style="margin-top:14px">Analisis gagal: '+escapeHTML(err.message||"Terjadi kesalahan.")+'. Periksa API key, endpoint, koneksi internet, dan izin CORS. Kamu dapat menghapus API key untuk mencoba mode demo.</div>'}
+ finally{btn.disabled=false;btn.textContent="✦ Analisis Foto"}
+}
+$("analyzeBtn").addEventListener("click",analyze);
+async function analyzeWithAI(s){
+ const endpoint=(s.endpoint||defaultEndpoint).replace(/\/+$/,"");const url=endpoint.includes("?")?endpoint+"&key="+encodeURIComponent(s.apiKey):endpoint+"?key="+encodeURIComponent(s.apiKey);
+ const parts=dataParts(state.imageData);
+ const payload={contents:[{parts:[{text:systemPrompt},{inline_data:{mime_type:parts.mime,data:parts.base64}}]}],generationConfig:{temperature:0.15,responseMimeType:"application/json"}};
+ const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+ if(!res.ok){const t=await res.text();throw new Error("API "+res.status+": "+t.slice(0,220))}
+ const json=await res.json();const textOut=json.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
+ if(!textOut)throw new Error("Respons AI kosong atau diblokir safety filter");
+ const cleaned=textOut.replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();
+ let parsed;try{parsed=JSON.parse(cleaned)}catch{throw new Error("AI tidak mengembalikan JSON yang valid")}
+ if(parsed.is_plant===false)return parsed;
+ if(!parsed.plant_common_name||!parsed.health_status)throw new Error("Format hasil AI tidak lengkap");
+ return normalizeResult(parsed,"AI multimodal");
+}
+function normalizeResult(r,source){return {plant_common_name:String(r.plant_common_name||"Tanaman belum teridentifikasi"),scientific_name:String(r.scientific_name||"Tidak diketahui"),confidence:Math.max(0,Math.min(100,Number(r.confidence)||0)),health_status:r.health_status==="Tidak Sehat"?"Tidak Sehat":"Sehat",condition:String(r.condition||"Tidak ada gejala spesifik yang dapat dipastikan."),visible_symptoms:Array.isArray(r.visible_symptoms)?r.visible_symptoms:[],initial_treatment:Array.isArray(r.initial_treatment)?r.initial_treatment:[],benefits:Array.isArray(r.benefits)?r.benefits:[],care_tips:Array.isArray(r.care_tips)?r.care_tips:[],limitations:String(r.limitations||"Identifikasi visual dapat keliru; periksa tanaman secara langsung."),source}}
+function demoAnalysis(){
+ const name="Tanaman hias (simulasi)",healthy=["Daun tampak cukup utuh pada foto contoh simulasi.","Tidak terlihat bercak berat yang dapat dipastikan."];
+ return normalizeResult({plant_common_name:name,scientific_name:"Tidak dapat dipastikan dalam mode demo",confidence:42,health_status:"Sehat",condition:"Mode demo aktif. Sistem tidak dapat memastikan spesies atau diagnosis penyakit dari pola visual sederhana ini.",visible_symptoms:healthy,initial_treatment:["Periksa sisi atas dan bawah daun secara langsung.","Jika ada bercak yang meluas, pisahkan tanaman sementara dan dokumentasikan perkembangannya."],benefits:["Tanaman dapat membantu memperindah ruang dan mendukung kenyamanan lingkungan.","Manfaat spesifik bergantung pada jenis tanaman yang sebenarnya."],care_tips:["Sesuaikan penyiraman dengan kelembapan media, bukan hanya jadwal tetap.","Pastikan pot memiliki drainase dan tanaman mendapat cahaya sesuai kebutuhannya."],limitations:"Ini adalah simulasi edukatif, bukan identifikasi AI atau diagnosis tanaman."},"Mode demo")}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function listHTML(items){return items?.length?'<ul>'+items.map(x=>'<li>'+escapeHTML(x)+'</li>').join("")+'</ul>':'<p>Belum ada informasi yang cukup.</p>'}
+function renderResult(r){
+ const bad=r.health_status==="Tidak Sehat";const weatherAdvice=weatherCare(r,bad);
+ $("resultArea").innerHTML=`<div class="result-grid">
+ <div class="panel result-main"><img class="result-thumb" src="${r.image}" alt="Foto tanaman"><div><span class="confidence">KEYAKINAN ${r.confidence}% · ${escapeHTML(r.source||"AI")}</span><h2>${escapeHTML(r.plant_common_name)}</h2><div class="latin">${escapeHTML(r.scientific_name)}</div><div style="margin-top:9px"><span class="status ${bad?"bad":""}">${bad?"⚠ Tidak Sehat":"✓ Sehat"}</span></div></div></div>
+ <div class="panel result-box"><h3>🩺 Kondisi & gejala</h3><p>${escapeHTML(r.condition)}</p>${listHTML(r.visible_symptoms)}</div>
+ <div class="panel result-box"><h3>🧤 Penanganan awal</h3>${listHTML(r.initial_treatment)}</div>
+ <div class="panel result-box"><h3>🌼 Manfaat tanaman</h3>${listHTML(r.benefits)}</div>
+ <div class="panel result-box"><h3>🌱 Rekomendasi perawatan</h3>${listHTML(r.care_tips)}<p><b>Kaitan cuaca:</b> ${escapeHTML(weatherAdvice)}</p></div>
+ <div class="panel result-box" style="grid-column:1/-1"><h3>ℹ️ Catatan akurasi</h3><p>${escapeHTML(r.limitations)}</p></div>
+ </div><div class="result-actions"><button class="btn btn-primary btn-small" id="saveResult">♡ Simpan ke Riwayat</button><button class="btn btn-light btn-small" id="exportResult">↓ Ekspor hasil JSON</button></div>`;
+ $("saveResult").onclick=()=>saveResult(r);$("exportResult").onclick=()=>downloadJSON(r,"florascan-hasil.json");
+}
+function weatherCare(r,bad){const w=state.weather;if(!w)return "Cuaca belum tersedia; amati media tanam sebelum menyiram.";if(w.humidity>=80&&bad)return "Kelembapan tinggi dapat mendukung jamur. Jaga sirkulasi udara dan hindari membasahi daun.";if(w.temp>=32)return "Cuaca panas: periksa media lebih sering dan siram pagi hari bila mulai mengering.";if(w.humidity>=80)return "Kelembapan tinggi; pastikan drainase baik dan hindari penyiraman berlebihan.";return "Periksa kelembapan media sebelum menyiram; sesuaikan dengan kebutuhan spesies."}
+function getHistory(){try{return JSON.parse(localStorage.getItem(STORE.history)||"[]")}catch{return []}}
+function saveResult(r){const h=getHistory();h.unshift({...r,id:Date.now()});localStorage.setItem(STORE.history,JSON.stringify(h.slice(0,100)));toast("Hasil tersimpan di riwayat");renderHistory()}
+function renderHistory(){const q=($("historySearch")?.value||"").toLowerCase(),f=$("historyFilter")?.value||"all";const list=getHistory().filter(r=>(r.plant_common_name+" "+r.condition).toLowerCase().includes(q)&&(f==="all"||(f==="healthy"&&r.health_status==="Sehat")||(f==="unhealthy"&&r.health_status==="Tidak Sehat")));const box=$("historyList");if(!list.length){box.innerHTML='<div class="empty">Belum ada hasil yang cocok. Simpan hasil pemindaian untuk melihatnya di sini.</div>';return}box.innerHTML=list.map(r=>`<div class="history-item"><img src="${r.image||""}" alt=""><div><strong>${escapeHTML(r.plant_common_name)}</strong><small>${escapeHTML(r.scientific_name)} · ${new Date(r.createdAt).toLocaleString("id-ID")}</small><small>${r.health_status==="Sehat"?"✓ Sehat":"⚠ Tidak Sehat"} · Keyakinan ${Number(r.confidence)||0}%</small></div><button class="btn btn-light btn-small" data-open="${r.id}">Lihat</button></div>`).join("");box.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const r=getHistory().find(x=>String(x.id)===b.dataset.open);if(r){showPage("scanner");state.lastResult=r;renderResult(r)}}))}
+$("historySearch").addEventListener("input",renderHistory);$("historyFilter").addEventListener("change",renderHistory);
+function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$("exportHistory").addEventListener("click",()=>{const h=getHistory();if(!h.length){toast("Riwayat masih kosong");return}downloadJSON(h,"florascan-riwayat.json")});
+
+const weatherCodes={0:["Cerah","☀️"],1:["Cerah berawan","🌤️"],2:["Berawan sebagian","⛅"],3:["Berawan","☁️"],45:["Berkabut","🌫️"],48:["Kabut tebal","🌫️"],51:["Gerimis ringan","🌦️"],53:["Gerimis","🌦️"],55:["Gerimis lebat","🌧️"],61:["Hujan ringan","🌦️"],63:["Hujan","🌧️"],65:["Hujan lebat","🌧️"],80:["Hujan lokal","🌦️"],81:["Hujan lokal","🌧️"],82:["Hujan deras lokal","⛈️"],95:["Badai petir","⛈️"]};
+async function loadWeather(){
+ $("weatherPlace").textContent="Mengambil lokasi…";
+ let lat=-7.2575,lon=112.7521,place="Perkiraan Surabaya";
+ try{if(navigator.geolocation){const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{timeout:4500,maximumAge:600000}));lat=pos.coords.latitude;lon=pos.coords.longitude;place="Lokasi perangkat"}}catch{}
+ try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;const res=await fetch(url);if(!res.ok)throw Error("Cuaca tidak tersedia");const data=await res.json(),c=data.current;const desc=weatherCodes[c.weather_code]||["Kondisi bervariasi","🌤️"];state.weather={temp:c.temperature_2m,humidity:c.relative_humidity_2m,sky:desc[0]};$("temperature").textContent=Math.round(c.temperature_2m)+"°C";$("humidity").textContent=c.relative_humidity_2m+"%";$("sky").textContent=desc[0];$("weatherIcon").textContent=desc[1];$("weatherPlace").textContent=place;$("weatherAdvice").textContent=c.relative_humidity_2m>=80?"Udara lembap: kurangi siram berlebih dan jaga sirkulasi udara.":c.temperature_2m>=32?"Cuaca panas: cek media tanam dan pertimbangkan siram pagi/sore.":"Periksa media sebelum menyiram; sesuaikan dengan kebutuhan tanaman."}
+ catch{state.weather={temp:29,humidity:70,sky:"Data perkiraan"};$("temperature").textContent="29°C";$("humidity").textContent="70%";$("sky").textContent="Perkiraan";$("weatherIcon").textContent="🌤️";$("weatherPlace").textContent="Data bawaan · offline";$("weatherAdvice").textContent="Data cuaca nyata belum tersedia. Cek kelembapan media secara langsung sebelum menyiram."}
+}
+$("refreshWeather").addEventListener("click",()=>loadWeather().then(()=>toast("Cuaca diperbarui")));
+loadSettings();loadWeather();
+window.addEventListener("pagehide",stopCamera);
+})();
+</script>
+</body>
+</html>
